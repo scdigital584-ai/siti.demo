@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { EsteticaDemo } from './components/estetica/EsteticaDemo';
 import { DemoHub, EmbedModal } from './components/hub/DemoHub';
 import { type ActiveDemo, DemoToolbar, type PreviewDevice } from './components/hub/DemoToolbar';
+import { MateriaDemo } from './components/materia/MateriaDemo';
 import { PizzeriaDemo } from './components/pizzeria/PizzeriaDemo';
 
 function getInitialRoute(): { demo: ActiveDemo; embedded: boolean } {
@@ -15,6 +16,9 @@ function getInitialRoute(): { demo: ActiveDemo; embedded: boolean } {
   }
   if (demoParam === 'pizzeria') {
     return { demo: 'pizzeria', embedded: embedParam };
+  }
+  if (demoParam === 'materia' || demoParam === 'atelier') {
+    return { demo: 'materia', embedded: embedParam };
   }
   return { demo: 'hub', embedded: embedParam };
 }
@@ -40,9 +44,22 @@ export default function App() {
 
   const showPhoneFrame = !isEmbedded && activeDemo !== 'hub' && device === 'mobile';
   const iframeSrc =
-    activeDemo !== 'hub'
-      ? `${window.location.pathname}?demo=${activeDemo}&embed=1`
-      : '';
+    activeDemo !== 'hub' ? `${window.location.pathname}?demo=${activeDemo}&embed=1` : '';
+
+  const pageBg = showPhoneFrame
+    ? 'bg-[#E5E3DC]'
+    : activeDemo === 'pizzeria'
+    ? 'bg-[#121110]'
+    : activeDemo === 'materia'
+    ? 'bg-[#FAF8F4]'
+    : 'bg-[#F7F5F2]';
+
+  const iframeTitle =
+    activeDemo === 'estetica'
+      ? 'Anteprima mobile Atelier Luce'
+      : activeDemo === 'pizzeria'
+      ? 'Anteprima mobile Forno Vivo'
+      : 'Anteprima mobile Materia Atelier';
 
   return (
     <div className="min-h-screen w-full">
@@ -52,15 +69,7 @@ export default function App() {
           onOpenEmbed={() => setEmbedOpen(true)}
         />
       ) : (
-        <div
-          className={`min-h-screen flex flex-col ${
-            showPhoneFrame
-              ? 'bg-[#E5E3DC]'
-              : activeDemo === 'pizzeria'
-              ? 'bg-[#121110]'
-              : 'bg-[#F7F5F2]'
-          }`}
-        >
+        <div className={`min-h-screen flex flex-col ${pageBg}`}>
           {!isEmbedded && (
             <DemoToolbar
               activeDemo={activeDemo}
@@ -83,19 +92,17 @@ export default function App() {
                 <iframe
                   key={iframeSrc}
                   src={iframeSrc}
-                  title={
-                    activeDemo === 'estetica'
-                      ? 'Anteprima mobile Atelier Luce'
-                      : 'Anteprima mobile Forno Vivo'
-                  }
+                  title={iframeTitle}
                   className="block h-[750px] w-full rounded-b-[28px] border-0 bg-white"
                 />
               </div>
             </div>
           ) : activeDemo === 'estetica' ? (
             <EsteticaDemo isEmbedded={isEmbedded} />
-          ) : (
+          ) : activeDemo === 'pizzeria' ? (
             <PizzeriaDemo isEmbedded={isEmbedded} />
+          ) : (
+            <MateriaDemo isEmbedded={isEmbedded} />
           )}
         </div>
       )}

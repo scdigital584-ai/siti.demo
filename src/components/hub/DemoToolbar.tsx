@@ -1,6 +1,6 @@
 import { ArrowLeft, Code2, Monitor, Smartphone } from 'lucide-react';
 
-export type ActiveDemo = 'hub' | 'estetica' | 'pizzeria';
+export type ActiveDemo = 'hub' | 'estetica' | 'pizzeria' | 'materia';
 export type PreviewDevice = 'desktop' | 'mobile';
 
 interface DemoToolbarProps {
@@ -11,10 +11,12 @@ interface DemoToolbarProps {
   onOpenEmbed: () => void;
 }
 
-/**
- * Slim showcase bar (40px on mobile, 44px on desktop) designed to sit above
- * each demo when presenting to potential clients inside the agency "Demo" section.
- */
+const DEMO_OPTIONS: Array<{ id: Exclude<ActiveDemo, 'hub'>; label: string }> = [
+  { id: 'estetica', label: 'Estetista' },
+  { id: 'pizzeria', label: 'Pizzeria' },
+  { id: 'materia', label: 'Materia' },
+];
+
 export function DemoToolbar({
   activeDemo,
   device,
@@ -39,43 +41,42 @@ export function DemoToolbar({
         </span>
 
         <div className="hidden sm:flex items-center gap-1 rounded-md bg-white/10 p-0.5">
-          <button
-            type="button"
-            onClick={() => onSelectDemo('estetica')}
-            className={`px-2.5 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              activeDemo === 'estetica'
-                ? 'bg-white text-[#141413]'
-                : 'text-white/75 hover:text-white'
-            }`}
-          >
-            Estetista
-          </button>
-          <button
-            type="button"
-            onClick={() => onSelectDemo('pizzeria')}
-            className={`px-2.5 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              activeDemo === 'pizzeria'
-                ? 'bg-white text-[#141413]'
-                : 'text-white/75 hover:text-white'
-            }`}
-          >
-            Pizzeria
-          </button>
+          {DEMO_OPTIONS.map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => onSelectDemo(opt.id)}
+              className={`px-2.5 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeDemo === opt.id
+                  ? 'bg-white text-[#141413]'
+                  : 'text-white/75 hover:text-white'
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
         </div>
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
-        {/* Mobile switch visible on narrow viewports */}
-        <button
-          type="button"
-          onClick={() => onSelectDemo(activeDemo === 'estetica' ? 'pizzeria' : 'estetica')}
-          className="sm:hidden px-2.5 py-1 text-xs font-medium rounded bg-white/10 text-white hover:bg-white/20 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+        <select
+          aria-label="Cambia demo"
+          value={activeDemo}
+          onChange={(e) => onSelectDemo(e.target.value as Exclude<ActiveDemo, 'hub'>)}
+          className="sm:hidden rounded bg-white/10 px-2 py-1 text-xs font-medium text-white border border-white/15 focus:outline-none"
         >
-          {activeDemo === 'estetica' ? 'Vedi Pizzeria' : 'Vedi Estetista'}
-        </button>
+          {DEMO_OPTIONS.map((opt) => (
+            <option key={opt.id} value={opt.id} className="text-[#141413]">
+              {opt.label}
+            </option>
+          ))}
+        </select>
 
-        {/* Desktop/Mobile live frame preview toggle (shown on desktop screens) */}
-        <div className="hidden lg:flex items-center gap-0.5 rounded-md bg-white/10 p-0.5" role="group" aria-label="Anteprima dispositivo">
+        <div
+          className="hidden lg:flex items-center gap-0.5 rounded-md bg-white/10 p-0.5"
+          role="group"
+          aria-label="Anteprima dispositivo"
+        >
           <button
             type="button"
             onClick={() => onChangeDevice('desktop')}

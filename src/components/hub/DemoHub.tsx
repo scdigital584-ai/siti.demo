@@ -14,7 +14,7 @@ export function DemoHub({ onOpenDemo, onOpenEmbed }: DemoHubProps) {
     <div className="min-h-screen bg-[#F5F4F1] text-[#141413] flex flex-col">
       {/* Three-zone Top Bar Contract */}
       <header className="sticky top-0 z-40 border-b border-[#E2DFD9] bg-[#F5F4F1]/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-5 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-5 sm:px-8">
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
@@ -41,6 +41,13 @@ export function DemoHub({ onOpenDemo, onOpenEmbed }: DemoHubProps) {
             >
               Pizzeria
             </button>
+            <button
+              type="button"
+              onClick={() => onOpenDemo('materia')}
+              className="hover:text-[#141413] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Materia
+            </button>
           </nav>
 
           <button
@@ -56,24 +63,24 @@ export function DemoHub({ onOpenDemo, onOpenEmbed }: DemoHubProps) {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="mx-auto max-w-6xl px-5 sm:px-8 pt-12 pb-10 sm:pt-16 sm:pb-14">
+        <section className="mx-auto max-w-7xl px-5 sm:px-8 pt-12 pb-10 sm:pt-16 sm:pb-14">
           <div className="max-w-3xl">
             <p className="text-sm font-medium text-[#4A5D4F] mb-3">
               Anteprime interattive pronte per i tuoi clienti
             </p>
-            <h1 className="text-[clamp(2.2rem,4.5vw,3.6rem)] font-semibold tracking-tight leading-[1.06] text-[#141413] mb-5">
-              Due siti demo completi, fluidi su desktop e smartphone
+            <h1 className="text-[clamp(2.2rem,4.5vw,3.5rem)] font-semibold tracking-tight leading-[1.06] text-[#141413] mb-5">
+              Tre siti demo completi, fluidi su desktop e smartphone
             </h1>
             <p className="text-base sm:text-lg text-[#57534C] leading-relaxed max-w-2xl">
-              Esplora entrambe le esperienze reali: prenotazioni con calendario interattivo e reminder WhatsApp per il centro estetico, menu ordinabile con carrello e galleria 3D a scorrimento per la pizzeria.
+              Esplora tre esperienze reali: centro estetico con calendario e WhatsApp, pizzeria contemporanea con menu ordinabile e scorrimento 3D, atelier di design con configuratore 3D interattivo.
             </p>
           </div>
         </section>
 
-        {/* Showcase Grid */}
-        <section id="progetti" className="mx-auto max-w-6xl px-5 sm:px-8 pb-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
-            {/* Estetista Card */}
+        {/* Showcase Grid — Balanced 3-Column Layout */}
+        <section id="progetti" className="mx-auto max-w-7xl px-5 sm:px-8 pb-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
+            {/* Demo 01: Estetista */}
             <article className="group flex flex-col rounded-2xl border border-[#DFDBD3] bg-white overflow-hidden transition-shadow duration-300 hover:shadow-[0_24px_50px_-28px_rgba(20,20,19,0.22)]">
               <button
                 type="button"
@@ -83,44 +90,32 @@ export function DemoHub({ onOpenDemo, onOpenEmbed }: DemoHubProps) {
                 <SafeImage
                   src={MEDIA.esteticaHero}
                   alt="Interno del centro estetico Atelier Luce"
-                  fallbackLabel="Atelier Luce — Centro Estetico"
+                  fallbackLabel="Atelier Luce"
                   className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/65 to-transparent" />
-                <span className="absolute bottom-4 left-5 text-xs font-medium text-white/90">
-                  Demo 01 · Estetista &amp; Skincare
+                <span className="absolute bottom-3.5 left-4 text-xs font-medium text-white/90">
+                  Demo 01 · Estetista
                 </span>
               </button>
 
-              <div className="flex flex-1 flex-col p-6 sm:p-8">
-                <div className="flex items-start justify-between gap-4 mb-3">
-                  <h2 className="font-estetica-display text-3xl sm:text-4xl font-semibold text-[#1F1D1A] leading-tight">
-                    Atelier Luce
-                  </h2>
-                  <span className="text-xs font-medium text-[#57534C] shrink-0 pt-2">
-                    Tema chiaro
-                  </span>
-                </div>
-
-                <p className="text-sm sm:text-base text-[#57534C] leading-relaxed mb-6">
-                  Sito editoriale per centro estetico con galleria fotografica 3D a scorrimento, listino trattamenti filtrabile, calendario prenotazioni live e anteprima reminder WhatsApp con invio diretto.
+              <div className="flex flex-1 flex-col p-6">
+                <h2 className="font-estetica-display text-3xl font-semibold text-[#1F1D1A] leading-tight mb-2">
+                  Atelier Luce
+                </h2>
+                <p className="text-sm text-[#57534C] leading-relaxed mb-5">
+                  Centro estetico con galleria 3D a scorrimento, listino trattamenti filtrabile, calendario prenotazioni live e reminder WhatsApp.
                 </p>
 
-                <div className="text-xs text-[#5B564F] border-t border-[#ECE9E2] pt-4 mb-6 flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span>Calendario live</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Reminder WhatsApp</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Scorrimento 3D</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Mobile ready</span>
+                <div className="text-xs text-[#5B564F] border-t border-[#ECE9E2] pt-3.5 mb-5">
+                  Calendario live · Reminder WhatsApp · Galleria 3D
                 </div>
 
                 <div className="mt-auto">
                   <button
                     type="button"
                     onClick={() => onOpenDemo('estetica')}
-                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#4A5D4F] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#3D4D41] transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#4A5D4F] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#3D4D41] transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <span>Apri demo Estetista</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -129,7 +124,7 @@ export function DemoHub({ onOpenDemo, onOpenEmbed }: DemoHubProps) {
               </div>
             </article>
 
-            {/* Pizzeria Card */}
+            {/* Demo 02: Pizzeria */}
             <article className="group flex flex-col rounded-2xl border border-[#2A2622] bg-[#141311] text-[#F4EFE6] overflow-hidden transition-shadow duration-300 hover:shadow-[0_24px_50px_-28px_rgba(20,20,19,0.45)]">
               <button
                 type="button"
@@ -140,46 +135,78 @@ export function DemoHub({ onOpenDemo, onOpenEmbed }: DemoHubProps) {
                   src={MEDIA.pizzeriaHero}
                   alt="Forno a legna contemporaneo di Forno Vivo"
                   darkFallback
-                  fallbackLabel="Forno Vivo — Pizzeria"
+                  fallbackLabel="Forno Vivo"
                   className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/75 to-transparent" />
-                <span className="absolute bottom-4 left-5 text-xs font-medium text-white/90">
-                  Demo 02 · Pizzeria Contemporanea
+                <span className="absolute bottom-3.5 left-4 text-xs font-medium text-white/90">
+                  Demo 02 · Pizzeria
                 </span>
               </button>
 
-              <div className="flex flex-1 flex-col p-6 sm:p-8">
-                <div className="flex items-start justify-between gap-4 mb-3">
-                  <h2 className="font-pizzeria-display text-3xl sm:text-4xl font-semibold text-[#F4EFE6] leading-tight">
-                    Forno Vivo
-                  </h2>
-                  <span className="text-xs font-medium text-[#B4ACA1] shrink-0 pt-2">
-                    Tema scuro
-                  </span>
-                </div>
-
-                <p className="text-sm sm:text-base text-[#C2B9AC] leading-relaxed mb-6">
-                  Sito gastronomico dal carattere moderno con scorrimento 3D delle pizze firma, menu filtrabile personalizzabile (impasto ed extra), carrello asporto o consegna e prenotazione tavolo.
+              <div className="flex flex-1 flex-col p-6">
+                <h2 className="font-pizzeria-display text-3xl font-semibold text-[#F4EFE6] leading-tight mb-2">
+                  Forno Vivo
+                </h2>
+                <p className="text-sm text-[#C2B9AC] leading-relaxed mb-5">
+                  Pizzeria contemporanea con scorrimento 3D, menu personalizzabile (impasto ed extra), carrello ordini e prenotazione tavolo.
                 </p>
 
-                <div className="text-xs text-[#A89F93] border-t border-[#2A2622] pt-4 mb-6 flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span>Scorrimento 3D</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Menu &amp; carrello</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Prenota tavolo</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Mobile ready</span>
+                <div className="text-xs text-[#A89F93] border-t border-[#2A2622] pt-3.5 mb-5">
+                  Scorrimento 3D · Menu &amp; carrello · Tavoli
                 </div>
 
                 <div className="mt-auto">
                   <button
                     type="button"
                     onClick={() => onOpenDemo('pizzeria')}
-                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#D9532F] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#C24726] transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#D9532F] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#C24726] transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <span>Apri demo Pizzeria</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            {/* Demo 03: Materia Atelier */}
+            <article className="group flex flex-col rounded-2xl border border-[#DDD7CD] bg-[#FAF8F4] text-[#1D1C19] overflow-hidden transition-shadow duration-300 hover:shadow-[0_24px_50px_-28px_rgba(20,20,19,0.22)] md:col-span-2 lg:col-span-1">
+              <button
+                type="button"
+                onClick={() => onOpenDemo('materia')}
+                className="relative aspect-[16/10] w-full overflow-hidden bg-[#EAE5DC] cursor-pointer text-left"
+              >
+                <SafeImage
+                  src={MEDIA.materiaHero}
+                  alt="Vaso scultoreo in marmo di Materia Atelier"
+                  fallbackLabel="Materia Atelier"
+                  className="h-full w-full object-cover object-right transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 to-transparent" />
+                <span className="absolute bottom-3.5 left-4 text-xs font-medium text-white/90">
+                  Demo 03 · Atelier Design
+                </span>
+              </button>
+
+              <div className="flex flex-1 flex-col p-6">
+                <h2 className="font-estetica-display text-3xl font-semibold text-[#1D1C19] leading-tight mb-2">
+                  Materia Atelier
+                </h2>
+                <p className="text-sm text-[#57534C] leading-relaxed mb-5">
+                  Atelier di oggetti in pietra recuperata con configuratore 3D interattivo (materiali, misure, vista esplosa) e preventivo rapido.
+                </p>
+
+                <div className="text-xs text-[#5B564F] border-t border-[#E5E0D7] pt-3.5 mb-5">
+                  Configuratore 3D · Vista esplosa · Preventivo
+                </div>
+
+                <div className="mt-auto">
+                  <button
+                    type="button"
+                    onClick={() => onOpenDemo('materia')}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#1D1C19] px-4 py-2.5 text-sm font-medium text-[#FAF8F4] hover:bg-[#32302B] transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <span>Apri demo Materia</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -190,9 +217,9 @@ export function DemoHub({ onOpenDemo, onOpenEmbed }: DemoHubProps) {
       </main>
 
       <footer className="border-t border-[#E2DFD9] py-6">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6B665E]">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6B665E]">
           <span>Ogni demo supporta l’anteprima telefono integrata e l’embed diretto via iframe.</span>
-          <span>Pronto per la sezione Demo del tuo sito</span>
+          <span>3 demo pronte per i tuoi clienti</span>
         </div>
       </footer>
     </div>
@@ -225,9 +252,15 @@ export function EmbedModal({ open, onClose }: EmbedModalProps) {
       code: `<iframe src="${baseUrl}/?demo=pizzeria&embed=1" title="Demo Pizzeria - Forno Vivo" style="width:100%;height:780px;border:0;border-radius:16px;" loading="lazy"></iframe>`,
     },
     {
+      id: 'materia',
+      title: 'Embed diretto — Demo Design (Materia Atelier)',
+      note: 'Parametro ?demo=materia&embed=1 include il configuratore 3D interattivo.',
+      code: `<iframe src="${baseUrl}/?demo=materia&embed=1" title="Demo Design - Materia Atelier" style="width:100%;height:780px;border:0;border-radius:16px;" loading="lazy"></iframe>`,
+    },
+    {
       id: 'hub',
-      title: 'Embed intera sezione Demo (entrambe)',
-      note: 'Include lo switcher tra le due demo e il tasto anteprima telefono.',
+      title: 'Embed intera sezione Demo (tutte e 3)',
+      note: 'Include lo switcher tra le tre demo e il tasto anteprima telefono.',
       code: `<iframe src="${baseUrl}/" title="Sezione Demo Interattive" style="width:100%;height:820px;border:0;border-radius:16px;" loading="lazy"></iframe>`,
     },
   ];
@@ -270,7 +303,7 @@ export function EmbedModal({ open, onClose }: EmbedModalProps) {
 
         <div className="overflow-y-auto px-6 py-5 space-y-5">
           <p className="text-sm text-[#57534C] leading-relaxed">
-            Copia il blocco HTML qui sotto e incollalo nella sezione <strong>Demo</strong> del tuo sito web. Puoi pubblicare le due anteprime insieme oppure separatamente con il parametro <code className="px-1.5 py-0.5 rounded bg-[#E7E4DC] text-xs font-mono">embed=1</code>.
+            Copia il blocco HTML qui sotto e incollalo nella sezione <strong>Demo</strong> del tuo sito web. Puoi pubblicare le tre anteprime insieme oppure separatamente con il parametro <code className="px-1.5 py-0.5 rounded bg-[#E7E4DC] text-xs font-mono">embed=1</code>.
           </p>
 
           {snippets.map((item) => {

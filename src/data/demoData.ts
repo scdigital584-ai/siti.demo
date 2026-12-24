@@ -11,6 +11,11 @@ export const MEDIA = {
   pizzeriaTartufo: '/src/assets/images/pizza_bosco_tartufo_1798136820108.jpg',
   pizzeriaFrittiFocaccia: '/src/assets/images/pizzeria_fritti_focaccia_1798136820064.jpg',
   pizzeriaBirra: '/src/assets/images/pizzeria_birra_artigianale_1798136819631.jpg',
+  materiaHero: '/src/assets/images/materia_hero_vase_1798139595574.jpg',
+  materiaAtelier: '/src/assets/images/materia_atelier_slabs_1798139594546.jpg',
+  materiaTavolino: '/src/assets/images/materia_col_tavolino_1798139593648.jpg',
+  materiaLampada: '/src/assets/images/materia_col_lampada_1798139594083.jpg',
+  materiaVassoio: '/src/assets/images/materia_col_vassoio_1798139596703.jpg',
 } as const;
 
 export type TreatmentCategory = 'Tutti' | 'Viso' | 'Corpo' | 'Skincare';
