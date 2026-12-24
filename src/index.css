@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans-estetica: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif-estetica: "Cormorant Garamond", Georgia, serif;
+  --font-sans-pizzeria: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif-pizzeria: "Fraunces", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.font-estetica-display {
+  font-family: var(--font-serif-estetica);
+}
+
+.font-estetica-body {
+  font-family: var(--font-sans-estetica);
+}
+
+.font-pizzeria-display {
+  font-family: var(--font-serif-pizzeria);
+}
+
+.font-pizzeria-body {
+  font-family: var(--font-sans-pizzeria);
+}
+
+/* 3D Perspective utilities for smooth compositor-only scroll choreography */
+.perspective-stage {
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Subtle custom scrollbar for clean embedded presentation */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 113, 108, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reduce-motion-flat {
+    transform: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Showcase Demo — Estetica & Pizzeria",
+  "description": "Due siti web demo interattivi in italiano pronti per essere integrati nella sezione Demo del sito aziendale: Atelier Luce (centro estetico con calendario prenotazioni, reminder WhatsApp e scorrimento 3D) e Forno Vivo (pizzeria contemporanea con menu interattivo, carrello, prenotazione tavolo e scorrimento 3D).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
